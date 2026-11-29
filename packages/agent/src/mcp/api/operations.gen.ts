@@ -1,4 +1,4 @@
-// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:df73fadf98f8).
+// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:9c53980540c6).
 // Do not edit by hand: Reclaim regenerates this file upstream.
 // @ts-nocheck
 
