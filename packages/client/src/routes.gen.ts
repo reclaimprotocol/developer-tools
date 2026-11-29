@@ -1,4 +1,4 @@
-// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:e5ac75589d91).
+// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:06c3202beea8).
 // Do not edit by hand: Reclaim regenerates this file upstream.
 
 export const ROUTES = {
@@ -46,6 +46,7 @@ export const ROUTES = {
 	"CreateBillingPortalSession": {"method":"post","path":"/orgs/{orgId}/billing/portal"},
 	"CreateCallbackSubscription": {"method":"post","path":"/verifications/callback-subscriptions"},
 	"CreateCardSetupSession": {"method":"post","path":"/orgs/{orgId}/billing/card"},
+	"CreateClientOrg": {"method":"post","path":"/client/orgs"},
 	"CreateClientSessions": {"method":"post","path":"/client/orgs/{orgId}/sessions"},
 	"CreateCreditCheckoutSession": {"method":"post","path":"/orgs/{orgId}/billing/credits/checkout"},
 	"CreateFeatureFlag": {"method":"post","path":"/admin/feature-flags"},
@@ -117,6 +118,8 @@ export const ROUTES = {
 	"ListCallbackDlq": {"method":"get","path":"/verifications/callback-dlq"},
 	"ListCallbackEvents": {"method":"get","path":"/verifications/callback-events"},
 	"ListCallbackSubscriptions": {"method":"get","path":"/verifications/callback-subscriptions"},
+	"ListClientOrgs": {"method":"get","path":"/client/orgs"},
+	"ListClientPlans": {"method":"get","path":"/client/plans"},
 	"ListFeatureFlagRevisions": {"method":"get","path":"/admin/feature-flags/{flagKey}/revisions"},
 	"ListOrgBillingCycles": {"method":"get","path":"/orgs/{orgId}/billing/cycles"},
 	"ListOrgCallbackSubscriptions": {"method":"get","path":"/orgs/{orgId}/callback-subscriptions"},
@@ -164,6 +167,7 @@ export const ROUTES = {
 	"RevokeVerificationClientKey": {"method":"delete","path":"/admin/verification-clients/{clientId}/keys/{keyId}"},
 	"Robots": {"method":"get","path":"/robots.txt"},
 	"SearchOrgMembers": {"method":"get","path":"/orgs/{orgId}/members"},
+	"SetClientOrgPlan": {"method":"put","path":"/client/orgs/{orgId}/plan"},
 	"SetDefaultBillingPlan": {"method":"post","path":"/admin/billing/plans/{planId}/default"},
 	"SetOrgCreditAllowance": {"method":"post","path":"/admin/orgs/{orgId}/credits/allowance"},
 	"SetOrgKeypair": {"method":"put","path":"/orgs/{orgId}/keypair"},
@@ -194,6 +198,7 @@ export const ROUTES = {
 	"UnlinkVerificationClientOrg": {"method":"delete","path":"/admin/verification-clients/{clientId}/orgs/{orgId}"},
 	"UpdateAnnouncementBar": {"method":"put","path":"/admin/announcement-bar"},
 	"UpdateBillingPlan": {"method":"put","path":"/admin/billing/plans/{planId}"},
+	"UpdateClientOrg": {"method":"patch","path":"/client/orgs/{orgId}"},
 	"UpdateFeatureFlag": {"method":"put","path":"/admin/feature-flags/{flagKey}"},
 	"UpdateOrg": {"method":"patch","path":"/orgs/{orgId}"},
 	"UpdateOrgIcon": {"method":"put","path":"/orgs/{orgId}/icon"},
