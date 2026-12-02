@@ -1,4 +1,4 @@
-// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:9c53980540c6).
+// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:8c0748ef744c).
 // Do not edit by hand: Reclaim regenerates this file upstream.
 // @ts-nocheck
 
@@ -4931,7 +4931,7 @@ export const MCP_TOOLS = {
 		annotations: {"openWorldHint":false},
 	},
 	"CreateVerificationSession": {
-		description: "Create a verification session\n\nCreates an end-user verification session. Requires an OrgToken and a callback subscription; pass providers, context, and an optional registered verificationClientUrl (omitted: the Portal). Send the end user to the returned verificationUrl; that is where they verify. Billing refusal returns 402 or 429 with event billing_required and a terminal sessionId.",
+		description: "Create a verification session\n\nCreates an end-user verification session. Requires an OrgToken and a callback subscription; pass providers, context, and an optional registered verificationClientUrl (omitted: the Portal). Send the end user to the returned verificationUrl; that is where they verify. Billing refusal returns 402 or 429 with event billing_required and a terminal sessionId. On itemized plans 402 also means an overdue invoice or a reached spending limit (data.code payment_required, data.reason overdue or spending_limit).",
 		inputSchema: toZod({
 			"type": "object",
 			"properties": {
@@ -5695,7 +5695,20 @@ export const MCP_TOOLS = {
 								"cancelled",
 								"changed",
 								"credits",
-								"card"
+								"card",
+								"plan_changed",
+								"plan_scheduled",
+								"plan_schedule_cancelled",
+								"grant_created",
+								"grant_revoked",
+								"limit_saved",
+								"term_saved",
+								"charge_voided",
+								"charge_waived",
+								"charge_restored",
+								"bill_marked_paid",
+								"bill_disputed",
+								"dispute_resolved"
 							]
 						}
 					}
