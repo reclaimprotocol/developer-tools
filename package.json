@@ -22,7 +22,7 @@
 	"devDependencies": {
 		"@adiwajshing/eslint-config": "github:adiwajshing/eslint-config#607fc28f986c645194c69047292883ae0d1aec02",
 		"@types/node": "^24.0.0",
-		"eslint": "^10.0.0",
+		"eslint": "^10.16.0",
 		"typescript": "^5.9.0"
 	}
 }
