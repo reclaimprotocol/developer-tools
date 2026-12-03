@@ -5,7 +5,7 @@
 - The field, per backend
 - Which mechanism to pick, and when to use any of them at all
 - When a site won't load, or won't let the user sign in — ask which clients
-  ship it, bisect, then the remedies
+  ship it, bisect, then the remedies (including the in-app Hawkeye hook mode)
 - The document-replay flag, and why the two backends invert its polarity
 - Recognizing live interception on a provider you didn't author
 - Related topics
@@ -168,6 +168,41 @@ interceptor is a fallback, not the first recommendation. The mechanisms patch
 the page differently: old-devtools supports `HAWKEYE`, `MSWJS`, `XHOOK`, and
 `CDP`; Builder supports `HAWKEYE`, `MSWJS`, and `CDP`. `CDP` operates below the
 page's JavaScript but is not supported by every in-page client.
+
+### In-app SDK: change how Hawkeye hooks `fetch`
+
+Under `HAWKEYE`, the InApp SDK can wrap the page's `fetch` three ways, and a
+site can break under one and work under another. Suspect this when the provider
+works in Portals or Builder but the in-app page stalls: for example, a bot-check
+or "one moment" screen that never clears, a sign-in form that never appears, or
+the site's own scripts failing on requests they normally make. Try it before
+removing interception, because it keeps the interceptor working.
+
+Set the mode on the provider version, keeping `interceptorType: "HAWKEYE"`:
+
+```json
+"clientOptions": { "inapp": { "interceptorOptions": {
+	"interceptorType": "HAWKEYE",
+	"interceptorSettings": "{\"interceptionMethod\":\"GETTER_SETTER\"}"
+} } }
+```
+
+`interceptorSettings` is a JSON object **string**. `interceptionMethod` is one
+of:
+
+- `PROXY` (default): wraps `fetch` in a `Proxy`, so `fetch.toString()` still
+  looks native.
+- `GETTER_SETTER`: rebuilds each call as `new Request(input, init)`, and keeps
+  wrapping if the page reassigns `window.fetch`. Try this first.
+- `DIRECT_REPLACEMENT`: the same wrapper, assigned once.
+
+`GETTER_SETTER` and `DIRECT_REPLACEMENT` make `fetch.toString()` non-native. Some
+anti-bot vendors check for that, so confirm with a real in-app verification;
+authoring never exercises the in-app client. Optional `disableFormIntercept`
+(default `true`) and `delayFormSubmitForFetch` (default `false`) go in the same
+object. Keys you leave out keep the SDK's defaults, and other interceptor types
+ignore `interceptorSettings`. If no mode works, go back to the bisect steps
+above.
 
 ⚠️ **The direct-claim remedy needs a client that consumes `window.Reclaim`.**
 The InApp SDK, browser extension, portals, and Builder's built-in client do. The
