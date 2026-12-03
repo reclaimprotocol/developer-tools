@@ -362,7 +362,14 @@ export function createVersionFromCaptureTool(
 							interceptorSettings: {
 								type: 'string',
 								description:
-									'Free-form JSON config for the chosen interceptor.',
+									'Free-form JSON config for the chosen interceptor, '
+									+ 'as a JSON object string. For HAWKEYE in the '
+									+ 'in-app SDK: {"interceptionMethod": PROXY | '
+									+ 'GETTER_SETTER | DIRECT_REPLACEMENT}, plus '
+									+ 'optional disableFormIntercept and '
+									+ 'delayFormSubmitForFetch. Try GETTER_SETTER when '
+									+ 'the in-app page stalls but Portals works; see '
+									+ 'topic interception.',
 							},
 							isDocumentRequestReplayEnabled: {
 								type: 'boolean',
