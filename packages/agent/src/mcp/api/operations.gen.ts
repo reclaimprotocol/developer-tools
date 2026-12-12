@@ -1,4 +1,4 @@
-// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:8c0748ef744c).
+// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:7f9308a327da).
 // Do not edit by hand: Reclaim regenerates this file upstream.
 // @ts-nocheck
 
@@ -122,6 +122,7 @@ export const MCP_TOOLS = {
 								"revenue",
 								"usage",
 								"goals",
+								"billing-interest",
 								"ai-session-prompts",
 								"ai-session-prompt-rejections",
 								"tools",
