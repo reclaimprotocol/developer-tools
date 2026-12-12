@@ -1,4 +1,4 @@
-// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:8c0748ef744c).
+// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:7f9308a327da).
 // Do not edit by hand: Reclaim regenerates this file upstream.
 
 export const ROUTES = {
@@ -190,6 +190,7 @@ export const ROUTES = {
 	"SetOrgKeypair": {"method":"put","path":"/orgs/{orgId}/keypair"},
 	"SetOrgPaymentAllowance": {"method":"post","path":"/admin/orgs/{orgId}/billing/allowance"},
 	"SetOrgSpendingLimit": {"method":"post","path":"/admin/orgs/{orgId}/billing/spending-limit"},
+	"SetOrgThreshold": {"method":"post","path":"/admin/orgs/{orgId}/billing/threshold"},
 	"SetPlanChargeItems": {"method":"put","path":"/admin/billing/plans/{planId}/charge-items"},
 	"SetProviderContributionCampaignStatus": {"method":"post","path":"/providers/{providerId}/contributions/{campaignId}"},
 	"SetupBillingPlan": {"method":"post","path":"/admin/billing/plans/setup"},
