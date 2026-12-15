@@ -1,4 +1,4 @@
-// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:662c26f0d00d).
+// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:79052c63111c).
 // Do not edit by hand: Reclaim regenerates this file upstream.
 // @ts-nocheck
 
@@ -4444,6 +4444,84 @@ export const MCP_TOOLS = {
 									"type": "object",
 									"additionalProperties": false,
 									"properties": {
+										"applyFullTheme": {
+											"type": "boolean",
+											"description": "Opts Reclaim Portal into the rest of the theme: the background image, card and session chip colors, the terms link color, themed end screens, the app's name and logo in the browser tab, and `verificationReviewInfo.displayStyle` as a portal-only layout. Absent or false: themes render on web as before."
+										},
+										"background": {
+											"type": "object",
+											"additionalProperties": false,
+											"minProperties": 1,
+											"properties": {
+												"color": {
+													"type": "integer",
+													"format": "int64",
+													"minimum": 0,
+													"maximum": 4294967295
+												},
+												"image": {
+													"type": "object",
+													"additionalProperties": false,
+													"properties": {
+														"url": {
+															"type": "string",
+															"format": "uri",
+															"maxLength": 2000
+														},
+														"options": {
+															"type": "object",
+															"additionalProperties": false,
+															"properties": {
+																"alignment": {
+																	"type": "object",
+																	"additionalProperties": false,
+																	"properties": {
+																		"x": {
+																			"type": "number",
+																			"minimum": -1,
+																			"maximum": 1,
+																			"default": 0
+																		},
+																		"y": {
+																			"type": "number",
+																			"minimum": -1,
+																			"maximum": 1,
+																			"default": 0
+																		}
+																	}
+																},
+																"backgroundColor": {
+																	"type": "integer",
+																	"format": "int64",
+																	"minimum": 0,
+																	"maximum": 4294967295
+																},
+																"opacity": {
+																	"type": "number",
+																	"minimum": 0,
+																	"maximum": 1,
+																	"default": 1
+																},
+																"fit": {
+																	"type": "string",
+																	"enum": [
+																		"cover",
+																		"scale_down"
+																	],
+																	"default": "cover"
+																},
+																"spin": {
+																	"type": "boolean",
+																	"default": false,
+																	"deprecated": true,
+																	"description": "Deprecated legacy client field retained for theme compatibility."
+																}
+															}
+														}
+													}
+												}
+											}
+										},
 										"header": {
 											"type": "object",
 											"additionalProperties": false,
@@ -9939,6 +10017,84 @@ export const MCP_TOOLS = {
 											"type": "object",
 											"additionalProperties": false,
 											"properties": {
+												"applyFullTheme": {
+													"type": "boolean",
+													"description": "Opts Reclaim Portal into the rest of the theme: the background image, card and session chip colors, the terms link color, themed end screens, the app's name and logo in the browser tab, and `verificationReviewInfo.displayStyle` as a portal-only layout. Absent or false: themes render on web as before."
+												},
+												"background": {
+													"type": "object",
+													"additionalProperties": false,
+													"minProperties": 1,
+													"properties": {
+														"color": {
+															"type": "integer",
+															"format": "int64",
+															"minimum": 0,
+															"maximum": 4294967295
+														},
+														"image": {
+															"type": "object",
+															"additionalProperties": false,
+															"properties": {
+																"url": {
+																	"type": "string",
+																	"format": "uri",
+																	"maxLength": 2000
+																},
+																"options": {
+																	"type": "object",
+																	"additionalProperties": false,
+																	"properties": {
+																		"alignment": {
+																			"type": "object",
+																			"additionalProperties": false,
+																			"properties": {
+																				"x": {
+																					"type": "number",
+																					"minimum": -1,
+																					"maximum": 1,
+																					"default": 0
+																				},
+																				"y": {
+																					"type": "number",
+																					"minimum": -1,
+																					"maximum": 1,
+																					"default": 0
+																				}
+																			}
+																		},
+																		"backgroundColor": {
+																			"type": "integer",
+																			"format": "int64",
+																			"minimum": 0,
+																			"maximum": 4294967295
+																		},
+																		"opacity": {
+																			"type": "number",
+																			"minimum": 0,
+																			"maximum": 1,
+																			"default": 1
+																		},
+																		"fit": {
+																			"type": "string",
+																			"enum": [
+																				"cover",
+																				"scale_down"
+																			],
+																			"default": "cover"
+																		},
+																		"spin": {
+																			"type": "boolean",
+																			"default": false,
+																			"deprecated": true,
+																			"description": "Deprecated legacy client field retained for theme compatibility."
+																		}
+																	}
+																}
+															}
+														}
+													}
+												},
 												"header": {
 													"type": "object",
 													"additionalProperties": false,
