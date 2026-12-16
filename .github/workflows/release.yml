@@ -66,6 +66,10 @@ jobs:
         run: |
           mkdir -p dist
           npm pack -w @reclaimprotocol/client -w @reclaimprotocol/agent --pack-destination dist
+      - name: Check a fresh install of the tarballs
+        # Install exactly what will be published, with no lockfile, and run
+        # one proof, so a broken dependency tree never reaches npm.
+        run: node scripts/check-fresh-install.ts dist/*.tgz
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-tarballs

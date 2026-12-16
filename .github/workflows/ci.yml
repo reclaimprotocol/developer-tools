@@ -47,3 +47,9 @@ jobs:
 
       - name: Test
         run: npm test
+
+      # Installs the packed packages with no lockfile, the way npx users get
+      # them, and runs one proof on the live attestor. npm ci above only tests
+      # the versions in our lockfile.
+      - name: Check a fresh install of the packed packages
+        run: npm run check:fresh-install

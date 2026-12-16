@@ -6,7 +6,10 @@
  * concerns differ — building the HTTP params, resolving the attestor URL, and
  * parsing the claim response are identical, so they live here.
  */
-import type { ProviderParams } from '@reclaimprotocol/attestor-core'
+import {
+	type ProviderParams,
+	tls as attestorTls
+} from '@reclaimprotocol/attestor-core'
 import { setCryptoImplementation } from '@reclaimprotocol/tls'
 import { webcryptoCrypto } from '@reclaimprotocol/tls/webcrypto'
 import { attestorUrlOverride, FALLBACK_ATTESTOR_URL } from '../consts.ts'
@@ -19,13 +22,18 @@ let cryptoInitialized = false
  *  package ships with an empty `crypto = {}` and defers the backend to the
  *  caller; without this the first proof dies inside the TLS client with
  *  `crypto.randomBytes is not a function`. Shared by every attestor caller —
- *  the agent MCP `run_proof` tool and the app's verification runner. */
+ *  the agent MCP `run_proof` tool and the app's verification runner.
+ *
+ *  Both our tls import and the copy attestor-core re-exports are set up: if a
+ *  fresh install ever resolves two tls copies (as attestor-core 5.2.0 did with
+ *  our old `tls ^0.1.3`), the copy attestor-core reads is still initialised. */
 export function ensureAttestorCrypto() {
 	if(cryptoInitialized) {
 		return
 	}
 
 	setCryptoImplementation(webcryptoCrypto)
+	attestorTls.setCryptoImplementation(webcryptoCrypto)
 	cryptoInitialized = true
 }
 
