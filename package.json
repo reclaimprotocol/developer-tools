@@ -1,6 +1,6 @@
 {
 	"name": "@reclaimprotocol/developer-tools",
-	"version": "0.2.15",
+	"version": "0.2.16",
 	"private": true,
 	"type": "module",
 	"workspaces": [
@@ -14,7 +14,8 @@
 		"check": "npm run check --workspaces --if-present",
 		"lint": "eslint .",
 		"lint:fix": "npm run lint -- --fix",
-		"version:bump": "node scripts/bump-version.ts"
+		"version:bump": "node scripts/bump-version.ts",
+		"check:fresh-install": "node scripts/check-fresh-install.ts"
 	},
 	"engines": {
 		"node": ">=22.19"
