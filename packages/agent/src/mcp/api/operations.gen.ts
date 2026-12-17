@@ -1,4 +1,4 @@
-// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:79052c63111c).
+// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:8c19ad03feaf).
 // Do not edit by hand: Reclaim regenerates this file upstream.
 // @ts-nocheck
 
@@ -6560,6 +6560,42 @@ export const MCP_TOOLS = {
 		}),
 		annotations: {"readOnlyHint":true,"openWorldHint":false},
 	},
+	"ListProviderAccess": {
+		description: "List the organizations with access to a provider\n\nLists the organizations that can access a provider and each one's role: the primary organization first (always OWNER), then every shared organization as OWNER or VIEWER. Requires membership of an owner organization. Use before set_provider_access or remove_provider_access to see the current state.",
+		inputSchema: toZod({
+			"type": "object",
+			"properties": {
+				"params": {
+					"type": "object",
+					"properties": {
+						"providerId": {
+							"type": "string",
+							"format": "uuid"
+						}
+					},
+					"required": [
+						"providerId"
+					],
+					"additionalProperties": false
+				},
+				"query": {
+					"type": "object",
+					"properties": {
+
+					}
+				},
+				"body": {
+					"type": "object"
+				}
+			},
+			"required": [
+				"params",
+				"query"
+			],
+			"additionalProperties": false
+		}),
+		annotations: {"readOnlyHint":true,"openWorldHint":false},
+	},
 	"ListProviderVersions": {
 		description: "List a provider's versions\n\nLists versions visible to the caller. Non-public branches (`ai`, `draft`, `fixed`, `in_review`, `rejected`) are only visible to members of the provider's owning organization.",
 		inputSchema: toZod({
@@ -6868,6 +6904,47 @@ export const MCP_TOOLS = {
 		}),
 		annotations: {"openWorldHint":false},
 	},
+	"RemoveProviderAccess": {
+		description: "Remove an organization's access to a provider\n\nRemoves a shared organization's access to a provider. A member of an owner organization can remove any shared organization; a member of a shared organization can remove their own. The primary organization can't be removed. Returns removed false when the organization had no access.",
+		inputSchema: toZod({
+			"type": "object",
+			"properties": {
+				"params": {
+					"type": "object",
+					"properties": {
+						"providerId": {
+							"type": "string",
+							"format": "uuid"
+						},
+						"orgId": {
+							"type": "string",
+							"format": "uuid"
+						}
+					},
+					"required": [
+						"providerId",
+						"orgId"
+					],
+					"additionalProperties": false
+				},
+				"query": {
+					"type": "object",
+					"properties": {
+
+					}
+				},
+				"body": {
+					"type": "object"
+				}
+			},
+			"required": [
+				"params",
+				"query"
+			],
+			"additionalProperties": false
+		}),
+		annotations: {"destructiveHint":true,"idempotentHint":true,"openWorldHint":false},
+	},
 	"RequestPublicListing": {
 		description: "Request public listing for a PRIVATE provider\n\nAsks Reclaim staff to list a PRIVATE provider publicly. This changes the PROVIDER's visibility, not one version: once approved, every future version needs review. To ship a single version, use publish_provider_version or submit_provider_version_for_review.",
 		inputSchema: toZod({
@@ -7116,6 +7193,62 @@ export const MCP_TOOLS = {
 							}
 						}
 					]
+				}
+			},
+			"required": [
+				"params",
+				"query",
+				"body"
+			],
+			"additionalProperties": false
+		}),
+		annotations: {"idempotentHint":true,"openWorldHint":false},
+	},
+	"SetProviderAccess": {
+		description: "Set an organization's access to a provider\n\nShares a provider with another organization, or changes that organization's role. OWNER can edit the provider, cut and publish versions, and manage access; VIEWER can see the provider and all its versions, including drafts, but can't edit. Takes effect immediately, with no invitation or notification. Requires membership of an owner organization. The primary organization can't be changed. Ask the user for the other organization's id; list_orgs only shows the user's own.",
+		inputSchema: toZod({
+			"type": "object",
+			"properties": {
+				"params": {
+					"type": "object",
+					"properties": {
+						"providerId": {
+							"type": "string",
+							"format": "uuid"
+						},
+						"orgId": {
+							"type": "string",
+							"format": "uuid"
+						}
+					},
+					"required": [
+						"providerId",
+						"orgId"
+					],
+					"additionalProperties": false
+				},
+				"query": {
+					"type": "object",
+					"properties": {
+
+					}
+				},
+				"body": {
+					"type": "object",
+					"additionalProperties": false,
+					"required": [
+						"role"
+					],
+					"properties": {
+						"role": {
+							"type": "string",
+							"description": "`OWNER` can edit the provider, cut and publish versions, and manage access. `VIEWER` can view the provider and all its versions, including drafts.",
+							"enum": [
+								"OWNER",
+								"VIEWER"
+							]
+						}
+					}
 				}
 			},
 			"required": [
