@@ -1,10 +1,11 @@
-// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:79052c63111c).
+// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:8c19ad03feaf).
 // Do not edit by hand: Reclaim regenerates this file upstream.
 
 export const ROUTES = {
 	"AcceptOrgInvite": {"method":"post","path":"/orgs/{orgId}/invite"},
 	"AcknowledgeCallbackEvents": {"method":"post","path":"/verifications/callback-events/acknowledge"},
 	"AddOrgMember": {"method":"post","path":"/orgs/{orgId}/members"},
+	"AddProviderAccess": {"method":"post","path":"/providers/{providerId}/access"},
 	"AddProviderContributionComment": {"method":"post","path":"/providers/{providerId}/contributions/{campaignId}/comments"},
 	"AddStaffMember": {"method":"post","path":"/admin/staff"},
 	"AdminAnalytics": {"method":"get","path":"/admin/analytics"},
@@ -146,6 +147,7 @@ export const ROUTES = {
 	"ListOrgUsedProviders": {"method":"get","path":"/orgs/{orgId}/providers/used"},
 	"ListOrgVerificationSessions": {"method":"get","path":"/orgs/{orgId}/sessions"},
 	"ListOrgVerificationUnits": {"method":"get","path":"/orgs/{orgId}/billing/units"},
+	"ListProviderAccess": {"method":"get","path":"/providers/{providerId}/access"},
 	"ListProviderContributionCampaigns": {"method":"get","path":"/providers/{providerId}/contributions"},
 	"ListProviderVersions": {"method":"get","path":"/providers/{providerId}/versions"},
 	"ListStaffMembers": {"method":"get","path":"/admin/staff"},
@@ -171,6 +173,7 @@ export const ROUTES = {
 	"RefundTransaction": {"method":"post","path":"/admin/billing/transactions/{txId}/refund"},
 	"ReleaseCallbackListener": {"method":"post","path":"/verifications/callback-listener/release"},
 	"RemoveOrgMember": {"method":"delete","path":"/orgs/{orgId}/members/{memberId}"},
+	"RemoveProviderAccess": {"method":"delete","path":"/providers/{providerId}/access/{orgId}"},
 	"RemoveStaffMember": {"method":"delete","path":"/admin/staff/{email}"},
 	"ReportClaimant": {"method":"post","path":"/v/{sessionId}/claimant"},
 	"ReportVerificationEvent": {"method":"post","path":"/verifications/sessions/{sessionId}/events"},
@@ -192,6 +195,7 @@ export const ROUTES = {
 	"SetOrgSpendingLimit": {"method":"post","path":"/admin/orgs/{orgId}/billing/spending-limit"},
 	"SetOrgThreshold": {"method":"post","path":"/admin/orgs/{orgId}/billing/threshold"},
 	"SetPlanChargeItems": {"method":"put","path":"/admin/billing/plans/{planId}/charge-items"},
+	"SetProviderAccess": {"method":"put","path":"/providers/{providerId}/access/{orgId}"},
 	"SetProviderContributionCampaignStatus": {"method":"post","path":"/providers/{providerId}/contributions/{campaignId}"},
 	"SetupBillingPlan": {"method":"post","path":"/admin/billing/plans/setup"},
 	"SetupProviderCreate": {"method":"post","path":"/providers/setup"},

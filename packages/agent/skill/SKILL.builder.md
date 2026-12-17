@@ -445,7 +445,7 @@ one, or doesn't know what a site supports. Otherwise build a new provider.
    `overview`, then re-resolve).
 4. Use only the data points the developer confirmed: show and read only those
    and ignore the rest. A provider that needs any change (a missing data point, extra inputs, a different extraction) gets your own copy
-   (`create_provider_version` when your org owns it; otherwise
+   (`create_provider_version` when your org owns or co-owns it; otherwise
    `create_provider`, then `create_provider_version` from a copy of its
    config, trimmed to the requested data points). Otherwise it's published and
    usable as-is; don't capture, replay, or prove it unless the developer asks.
@@ -465,6 +465,17 @@ one, or doesn't know what a site supports. Otherwise build a new provider.
 
 `merge.mergeable` only signals the set *could* collapse into one provider. Pass
 them all; the Builder runs them in one session.
+
+### Share a provider with another organization
+
+To give another organization access to a provider your org owns, share it
+instead of copying it. `set_provider_access({ providerId, orgId, role })`
+grants `OWNER` (edit, cut and publish versions, manage access) or `VIEWER`
+(see the provider and all versions, including drafts; no edits), or changes an
+existing role. It takes effect at once, with no invitation. Ask the developer
+for the other organization's id: `list_orgs` lists only their own.
+`list_provider_access` shows who has access, and `remove_provider_access`
+revokes it. The primary organization can't be changed or removed.
 
 <!-- topic: ai-sessions -->
 
