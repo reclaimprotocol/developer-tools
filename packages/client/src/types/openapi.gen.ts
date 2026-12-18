@@ -2199,6 +2199,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/me/tips/{tip}/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Dismiss a dashboard tip
+         * @description Records that the signed-in user closed a one-time dashboard tip, so no page shows it again. Idempotent.
+         */
+        post: operations["DismissTip"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/users/{userId}": {
         parameters: {
             query?: never;
@@ -13081,6 +13101,27 @@ export interface operations {
                     "application/json": components["schemas"]["User"];
                     "text/html": components["schemas"]["HtmlContent"];
                 };
+            };
+            default: components["responses"]["ProblemResponse"];
+        };
+    };
+    DismissTip: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tip: "org-name" | "org-tour" | "agent-mcp";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Dismissed */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             default: components["responses"]["ProblemResponse"];
         };
