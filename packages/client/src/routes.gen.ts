@@ -91,6 +91,7 @@ export const ROUTES = {
 	"DiscoverDataPoints": {"method":"get","path":"/discover/data-points"},
 	"DiscoverResolve": {"method":"get","path":"/discover/resolve"},
 	"DiscoverWebsites": {"method":"get","path":"/discover/websites"},
+	"DismissTip": {"method":"post","path":"/me/tips/{tip}/dismiss"},
 	"DisposeAgentBrowserSession": {"method":"delete","path":"/orgs/{orgId}/agent-browser-sessions/{browserSessionId}"},
 	"DisposeVerificationSession": {"method":"post","path":"/v/{sessionId}/dispose"},
 	"Docs": {"method":"get","path":"/docs"},
