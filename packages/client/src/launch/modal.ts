@@ -122,9 +122,13 @@ export function showQrModal(
 	card.appendChild(description)
 
 	const qrSlot = doc.createElement('div')
+	// Block-level, so the QR and the Copy link button below it stack in the
+	// card's centre instead of sharing a line. `lineHeight: 0` drops the
+	// baseline gap under the inline SVG.
 	setStyle(qrSlot, {
-		margin: '0 auto 24px auto', display: 'inline-block', padding: '8px',
-		background: theme.qr, borderRadius: '8px',
+		margin: '0 auto 24px auto', display: 'block', width: 'fit-content',
+		padding: '8px', lineHeight: '0', background: theme.qr,
+		borderRadius: '8px',
 	})
 	card.appendChild(qrSlot)
 	void (options.renderQr ?? defaultRenderQr)(url, qrSlot)
@@ -139,7 +143,7 @@ export function showQrModal(
 	setStyle(copyLink, {
 		background: theme.button, color: theme.buttonText, border: 'none',
 		borderRadius: '6px', padding: '8px 16px', fontSize: '13px',
-		cursor: 'pointer',
+		cursor: 'pointer', display: 'block', margin: '0 auto',
 	})
 	card.appendChild(copyLink)
 	copyLink.addEventListener('click', () => {
