@@ -1,4 +1,4 @@
-// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:28de02bf4663).
+// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:fc5a7787ba08).
 // Do not edit by hand: Reclaim regenerates this file upstream.
 
 export const ROUTES = {
