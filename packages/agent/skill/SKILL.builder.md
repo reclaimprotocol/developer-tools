@@ -185,7 +185,10 @@ omit it. `update_draft` accepts `isOptional` on a match to change it later.
   **plus** a named-capture `regex` isolating the value? The synthesizer adds the
   regex in both cases — an HTML reveal is the element markup and a jsonPath
   reveal is the surrounding `"key":"value"`, so neither is the bare value
-  without it. (With `hash`, the regex also carries `hash: oprf-…`.)
+  without it. (With `hash`, the regex also carries `hash: oprf-…`.) Keep it
+  when you edit: Builder refuses a version whose redaction has a match at the
+  same index but no regex, because the in-app SDK would then prove a regex of
+  its own.
 
 **Provenance — match the structure, never the bare value.** The `contains`
 template and the redaction regex are always anchored on the value's surrounding
