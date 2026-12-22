@@ -1,4 +1,4 @@
-// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:fc5a7787ba08).
+// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:db0da0c1ad36).
 // Do not edit by hand: Reclaim regenerates this file upstream.
 // @ts-nocheck
 
@@ -1297,7 +1297,7 @@ export const MCP_TOOLS = {
 				"body": {
 					"type": "object",
 					"additionalProperties": false,
-					"description": "Body for creating a new version of a provider. Every new version starts on the `draft` branch — see `CreateProviderVersion`. The request body never sets `branch` directly; going live is a separate, explicit step (publish for PRIVATE, submit-for-review → approve for PUBLIC). `verificationType` defaults to `structured`; pass `llm` with a `prompt` to author an AI-verification provider.",
+					"description": "Body for creating a new version of a provider. The version is not live until you publish it or it passes review. Send only requests you captured from the site: a version written from memory or guesswork does not verify. Prove it with run_proof when you can.",
 					"required": [
 						"initialUrl",
 						"requests",
@@ -1305,20 +1305,6 @@ export const MCP_TOOLS = {
 						"webSettings"
 					],
 					"properties": {
-						"verificationType": {
-							"type": "string",
-							"description": "How a provider version verifies a claim. `structured` uses the explicit match rules on this version (the `matches` / `allowedJsMatches` and related settings). `llm` defers the verification decision to a language model and requires `prompt` to be set.",
-							"enum": [
-								"llm",
-								"structured"
-							]
-						},
-						"prompt": {
-							"type": "string",
-							"description": "Extraction prompt, used (and required) when `verificationType` is `llm`. Gated by the prompt guard before it is stored (docs/prompt-guard.md).",
-							"minLength": 0,
-							"maxLength": 4000
-						},
 						"version": {
 							"type": "object",
 							"additionalProperties": false,
@@ -6861,7 +6847,7 @@ export const MCP_TOOLS = {
 		annotations: {"readOnlyHint":true,"openWorldHint":false},
 	},
 	"PublishProviderVersion": {
-		description: "Publish a draft version directly (PRIVATE providers only)\n\nPublishes a draft version straight to live. PRIVATE providers only — they need no review. For a PUBLIC provider use submit_provider_version_for_review instead.",
+		description: "Publish a draft version directly (PRIVATE providers only)\n\nPublishes a draft version straight to live. PRIVATE providers only — they need no review. For a PUBLIC provider use submit_provider_version_for_review instead. Publish a version built from a captured request. When replay or the proof is stuck, you can still publish: tell the developer the version is unproven.",
 		inputSchema: toZod({
 			"type": "object",
 			"properties": {
