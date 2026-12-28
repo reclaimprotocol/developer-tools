@@ -1,4 +1,4 @@
-// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:134bc4bbe277).
+// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:99bfbe174b22).
 // Do not edit by hand: Reclaim regenerates this file upstream.
 
 export const ROUTES = {
@@ -10,6 +10,7 @@ export const ROUTES = {
 	"AddStaffMember": {"method":"post","path":"/admin/staff"},
 	"AdminAnalytics": {"method":"get","path":"/admin/analytics"},
 	"AdminAnalyticsReport": {"method":"get","path":"/admin/analytics/{report}"},
+	"AdminBanUser": {"method":"put","path":"/users/{userId}/ban"},
 	"AdminBillingAttention": {"method":"get","path":"/admin/billing/attention"},
 	"AdminBillingPlans": {"method":"get","path":"/admin/billing/plans"},
 	"AdminBillingTransactions": {"method":"get","path":"/admin/billing/transactions"},
@@ -27,6 +28,7 @@ export const ROUTES = {
 	"AdminOrgs": {"method":"get","path":"/admin/orgs"},
 	"AdminProviders": {"method":"get","path":"/admin/providers"},
 	"AdminResolvePostpaidCycleDispute": {"method":"post","path":"/admin/billing/cycles/{cycleId}/resolve"},
+	"AdminRestoreOrg": {"method":"delete","path":"/orgs/{orgId}/suspension"},
 	"AdminRestoreSessionCharge": {"method":"post","path":"/admin/billing/charges/{chargeId}/restore"},
 	"AdminReviews": {"method":"get","path":"/admin/reviews"},
 	"AdminRevokeFreeGrant": {"method":"post","path":"/admin/orgs/{orgId}/billing/free-grants/{grantId}/revoke"},
@@ -39,7 +41,9 @@ export const ROUTES = {
 	"AdminSetUserOrgLimit": {"method":"put","path":"/users/{userId}/org-limit"},
 	"AdminSiteBanners": {"method":"get","path":"/admin/site-banners"},
 	"AdminSubscribeOrgPlan": {"method":"post","path":"/admin/orgs/{orgId}/billing/subscribe"},
+	"AdminSuspendOrg": {"method":"put","path":"/orgs/{orgId}/suspension"},
 	"AdminThemes": {"method":"get","path":"/admin/themes"},
+	"AdminUnbanUser": {"method":"delete","path":"/users/{userId}/ban"},
 	"AdminUsers": {"method":"get","path":"/admin/users"},
 	"AdminVerificationClients": {"method":"get","path":"/admin/verification-clients"},
 	"AdminVoidOrgCredit": {"method":"post","path":"/admin/orgs/{orgId}/credits/{grantId}/void"},
