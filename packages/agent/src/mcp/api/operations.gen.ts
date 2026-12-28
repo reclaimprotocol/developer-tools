@@ -1,4 +1,4 @@
-// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:113d9a5251ef).
+// Generated from Builder's OpenAPI spec (https://build.reclaimprotocol.org/openapi.yaml, spec v0.1.1, source sha256:32496d3a0fcf).
 // Do not edit by hand: Reclaim regenerates this file upstream.
 // @ts-nocheck
 
@@ -7398,7 +7398,7 @@ export const MCP_TOOLS = {
 		annotations: {"openWorldHint":false},
 	},
 	"UpdateOrg": {
-		description: "Update an organization\n\nUpdates an organization's name, icon, or status. Owner only, and a partial update — pass only the fields to change. Archiving an organization is a status change, not a delete.",
+		description: "Update an organization\n\nUpdates an organization's name or icon. Owner only, and a partial update — pass only the fields to change. Only Reclaim staff can change the status.",
 		inputSchema: toZod({
 			"type": "object",
 			"properties": {
